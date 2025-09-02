@@ -148,8 +148,8 @@ export const PaginationButton = styled.button<{ isActive?: boolean }>`
   border: 1px solid
     ${(props) =>
       props.isActive
-        ? theme.colors.default.primary
-        : theme.colors.default.border};
+        ? props.theme.colors.default.primary
+        : props.theme.colors.default.border};
   border-radius: ${({ theme }) => theme.borderRadius.md};
   font-size: ${({ theme }) => theme.fontSizes.sm};
   font-weight: ${({ theme }) => theme.fontWeights.medium};
