@@ -1274,14 +1274,14 @@ export const FilterModalListItem = styled.div<{ theme?: any }>`
 
   /* Active/clicked state - greyish border */
   &.expanded {
-    border-color: #9ca3af;
+    border-color: ${({ theme }) => theme?.colors?.default?.muted};
     border-width: 2px;
     box-shadow: 0 0 0 1px rgba(156, 163, 175, 0.2);
   }
 
   /* Fallback for browsers that support :has() */
   &:has([data-state="open"]) {
-    border-color: #9ca3af;
+    border-color: ${({ theme }) => theme?.colors?.default?.muted};
     border-width: 2px;
     box-shadow: 0 0 0 1px rgba(156, 163, 175, 0.2);
   }
