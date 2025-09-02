@@ -1,6 +1,4 @@
 import React, { useState, useMemo, ReactNode, useCallback } from "react";
-import { ThemeProvider } from "@emotion/react";
-import { appTheme as theme } from "../../../styles/themes/appTheme";
 
 import {
   CopyToast,
@@ -199,7 +197,7 @@ export const Table: React.FC<TableProps> = ({
   }, [currentPage, totalPages, shouldPaginate]);
 
   return (
-    <ThemeProvider theme={theme}>
+    <>
       <TableContainer>
         <ScrollableContainer minHeight={minHeight}>
           <StyledTable>
@@ -297,7 +295,7 @@ export const Table: React.FC<TableProps> = ({
           ? "✓ Copied to clipboard!"
           : "⚠ Copy failed - try selecting text manually"}
       </CopyToast>
-    </ThemeProvider>
+    </>
   );
 };
 

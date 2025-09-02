@@ -304,12 +304,13 @@ export const Button = styled.button<{
         `;
       case "outline":
         return css`
-          border: 1px solid hsl(var(--border));
-          background-color: hsl(var(--background));
-          color: hsl(var(--foreground));
+          border: 1px solid ${props.theme?.colors?.default?.mutedBackground};
+          background-color: ${props.theme?.colors?.default?.primaryBackground};
+          color: ${props.theme?.colors?.default?.primary};
           &:hover {
-            background-color: hsl(var(--accent));
-            color: hsl(var(--accent-foreground));
+            background-color: ${props.theme?.colors?.default
+              ?.secondaryBackground};
+            color: ${props.theme?.colors?.default?.primary};
           }
         `;
       case "secondary":
@@ -323,10 +324,11 @@ export const Button = styled.button<{
       case "ghost":
         return css`
           background-color: transparent;
-          color: hsl(var(--foreground));
+          color: ${props.theme?.colors?.default?.primary};
           &:hover {
-            background-color: hsl(var(--accent));
-            color: hsl(var(--accent-foreground));
+            background-color: ${props.theme?.colors?.default
+              ?.secondaryBackground};
+            color: ${props.theme?.colors?.default?.primary};
           }
         `;
       case "link":
@@ -850,9 +852,9 @@ export const TimeLineSelectContent = styled.div<{ theme?: any }>`
   min-width: 200px;
   overflow-y: auto;
   border-radius: 8px;
-  border: 1px solid hsl(var(--border));
-  background-color: white;
-  color: hsl(var(--foreground));
+  border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
+  background-color: ${({ theme }) => theme?.colors?.default?.primaryBackground};
+  color: ${({ theme }) => theme?.colors?.default?.primary};
   box-shadow:
     0 10px 80px rgba(0, 0, 0, 0.12),
     0 4px 16px rgba(0, 0, 0, 0.08);
@@ -876,10 +878,10 @@ export const TimeLineInput = styled.input<{ theme?: any }>`
   width: 100%;
   height: 44px;
   padding: 10px 12px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border: 1px solid hsl(var(--border));
+  background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
+  border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
   border-radius: 12px;
-  color: hsl(var(--foreground));
+  color: ${({ theme }) => theme?.colors?.default?.primary};
   font-size: 14px;
   font-family:
     ui-sans-serif,
@@ -902,12 +904,12 @@ export const TimeLineInput = styled.input<{ theme?: any }>`
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
 
   &:hover {
-    border-color: hsl(var(--accent));
+    border-color: ${({ theme }) => theme?.colors?.default?.secondary};
   }
 
   &:focus {
-    border-color: hsl(var(--primary));
-    background: #ffffff;
+    border-color: ${({ theme }) => theme?.colors?.default?.primary};
+    background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
     box-shadow:
       0 0 0 3px rgba(59, 130, 246, 0.15),
       0 1px 2px rgba(0, 0, 0, 0.08);
@@ -915,7 +917,7 @@ export const TimeLineInput = styled.input<{ theme?: any }>`
   }
 
   &::placeholder {
-    color: hsl(var(--muted-foreground));
+    color: ${({ theme }) => theme?.colors?.default?.muted};
   }
 `;
 
@@ -1019,8 +1021,8 @@ export const TimeLineFilterContent = styled(TimeLineSelectContent)`
   box-shadow:
     0 24px 80px rgba(0, 0, 0, 0.18),
     0 8px 20px rgba(0, 0, 0, 0.08);
-  background-color: white;
-  border: 1px solid hsl(var(--border));
+  background-color: ${({ theme }) => theme?.colors?.default?.primaryBackground};
+  border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
   border-radius: 16px;
   margin-top: 4px;
 
@@ -1041,12 +1043,12 @@ export const TimeLineFilterLabel = styled.label<{ theme?: any }>`
   font-weight: 600;
   margin-bottom: 8px;
   display: block;
-  color: hsl(var(--foreground));
+  color: ${({ theme }) => theme?.colors?.default?.primary};
 `;
 
 export const TimeLineFilterInlineNote = styled.span<{ theme?: any }>`
   font-size: 12px;
-  color: hsl(var(--muted-foreground));
+  color: ${({ theme }) => theme?.colors?.default?.muted};
   font-weight: 500;
   margin-left: 6px;
 `;
@@ -1108,11 +1110,11 @@ export const TimeLineAmPmOption = styled.button<{
 
 export const TimeLineFilterNote = styled.div<{ theme?: any }>`
   font-size: 12px;
-  color: hsl(var(--muted-foreground));
+  color: ${({ theme }) => theme?.colors?.default?.muted};
   text-align: center;
   margin: 8px 0 4px 0;
   padding: 8px;
-  background: hsl(var(--muted) / 0.4);
+  background: ${({ theme }) => theme?.colors?.default?.mutedBackground};
   border-radius: 10px;
 `;
 
@@ -1134,16 +1136,16 @@ export const TimeLineQuickChip = styled.button`
   height: 28px;
   padding: 0 10px;
   border-radius: 9999px;
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--muted));
-  color: hsl(var(--foreground));
+  border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
+  background: ${({ theme }) => theme?.colors?.default?.mutedBackground};
+  color: ${({ theme }) => theme?.colors?.default?.primary};
   font-size: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
 
   &:hover {
-    background: hsl(var(--accent));
-    color: hsl(var(--accent-foreground));
+    background: ${({ theme }) => theme?.colors?.default?.secondaryBackground};
+    color: ${({ theme }) => theme?.colors?.default?.primary};
     transform: translateY(-1px);
   }
 `;
@@ -1226,7 +1228,7 @@ export const FilterModalContent = styled.div<{ theme?: any }>`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  background: white;
+  background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
 
   &::-webkit-scrollbar {
     width: 6px;
@@ -1257,9 +1259,9 @@ export const FilterModalSearch = styled.div<{ theme?: any }>`
 `;
 
 export const FilterModalListItem = styled.div<{ theme?: any }>`
-  border: 1px solid #e5e7eb;
+  border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
   border-radius: 8px;
-  background: #f9fafb;
+  background: ${({ theme }) => theme?.colors?.default?.secondaryBackground};
   transition: all 0.2s ease;
   margin-bottom: 12px;
   overflow: hidden;
@@ -1274,14 +1276,14 @@ export const FilterModalListItem = styled.div<{ theme?: any }>`
 
   /* Active/clicked state - greyish border */
   &.expanded {
-    border-color: #9ca3af;
+    border-color: ${({ theme }) => theme?.colors?.default?.muted};
     border-width: 2px;
     box-shadow: 0 0 0 1px rgba(156, 163, 175, 0.2);
   }
 
   /* Fallback for browsers that support :has() */
   &:has([data-state="open"]) {
-    border-color: #9ca3af;
+    border-color: ${({ theme }) => theme?.colors?.default?.muted};
     border-width: 2px;
     box-shadow: 0 0 0 1px rgba(156, 163, 175, 0.2);
   }
@@ -1322,15 +1324,16 @@ export const FilterModalItemHeader = styled.div<{
   background: none;
   border: none;
   text-align: left;
-  color: ${(props) => (props.isActive ? "#3b82f6" : "#1f2937")};
+  color: ${(props) => props.theme?.colors?.default?.primary};
 
   &:hover {
     background: rgba(243, 244, 246, 0.5);
   }
 
   &[data-state="open"] {
-    background: #f3f4f6;
-    border-bottom: 1px solid #e5e7eb;
+    background: ${({ theme }) => theme?.colors?.default?.secondaryBackground};
+    border-bottom: 1px solid
+      ${({ theme }) => theme?.colors?.default?.mutedBackground};
   }
 
   /* Parent styling for clicked/expanded state */
@@ -1369,7 +1372,7 @@ export const FilterModalHeaderContent = styled.div`
 export const FilterModalTitle = styled.h3<{ hasActive: boolean }>`
   font-size: 16px;
   font-weight: ${(props) => (props.hasActive ? "600" : "500")};
-  color: ${(props) => (props.hasActive ? "#3b82f6" : "#1f2937")};
+  color: ${(props) => props.theme?.colors?.default?.primary};
   margin: 0;
 
   .dark & {
@@ -1461,7 +1464,7 @@ export const FilterModalFooter = styled.div<{ theme?: any }>`
   padding: 20px 32px;
   border-top: 1px solid #e5e7eb;
   flex-shrink: 0;
-  background: white;
+  background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
 
   .dark & {
     background: #1f2937;
@@ -1518,69 +1521,43 @@ export const FilterModalButton = styled.button<{
     switch (props.variant) {
       case "outline":
         return css`
-          border: 1px solid hsl(var(--border));
-          background-color: hsl(var(--background));
-          color: hsl(var(--foreground));
+          border: 1px solid ${props.theme?.colors?.default?.mutedBackground};
+          background-color: ${props.theme?.colors?.default?.primaryBackground};
+          color: ${props.theme?.colors?.default?.primary};
 
           &:hover {
-            background-color: hsl(var(--accent));
-            color: hsl(var(--accent-foreground));
+            background-color: ${props.theme?.colors?.default
+              ?.secondaryBackground};
+            color: ${props.theme?.colors?.default?.primary};
           }
         `;
       default:
         return css`
-          background: linear-gradient(
-            135deg,
-            hsl(215, 25%, 27%) 0%,
-            hsl(215, 25%, 20%) 100%
-          );
-          color: #ffffff;
-          border: 1px solid hsl(215, 25%, 35%);
+          background-color: ${props.theme?.colors?.default?.primary};
+          color: ${props.theme?.colors?.default?.primaryBackground};
+          border: 1px solid ${props.theme?.colors?.default?.primary};
 
           &:hover {
             opacity: 1;
-            background: linear-gradient(
-              135deg,
-              hsl(215, 25%, 35%) 0%,
-              hsl(215, 25%, 27%) 100%
-            );
             transform: translateY(-1px);
-            box-shadow:
-              0 8px 20px rgba(71, 85, 105, 0.3),
-              0 4px 8px rgba(71, 85, 105, 0.15);
-            border-color: hsl(215, 25%, 40%);
+            box-shadow: ${props.theme?.shadows?.md};
           }
 
           &:focus-visible {
             outline: none;
-            box-shadow:
-              0 0 0 3px rgba(71, 85, 105, 0.3),
-              0 8px 20px rgba(71, 85, 105, 0.25);
+            box-shadow: 0 0 0 2px ${props.theme?.colors?.default?.primary};
             outline-offset: 2px;
           }
 
           &:active {
-            background: linear-gradient(
-              135deg,
-              hsl(215, 25%, 20%) 0%,
-              hsl(215, 25%, 15%) 100%
-            );
             transform: translateY(0);
-            box-shadow: 0 2px 8px rgba(71, 85, 105, 0.2);
+            box-shadow: none;
           }
 
           &:disabled {
-            background: linear-gradient(
-              135deg,
-              hsl(215, 25%, 15%) 0%,
-              hsl(215, 25%, 10%) 100%
-            );
-            color: rgba(255, 255, 255, 0.4);
+            opacity: 0.6;
             cursor: not-allowed;
-            opacity: 0.8;
             box-shadow: none;
-            transform: none;
-            border-color: hsl(215, 25%, 20%);
           }
         `;
     }
@@ -1594,7 +1571,7 @@ export const FilterModalHeaderTitle = styled.h2<{ theme?: any }>`
   font-size: 20px;
   font-weight: 600;
   margin: 0;
-  color: #1f2937;
+  color: ${({ theme }) => theme?.colors?.default?.primary};
 
   .dark & {
     color: #f9fafb;
@@ -1618,18 +1595,18 @@ export const FilterModalSearchInput = styled.input<{ theme?: any }>`
   height: 44px;
   border-radius: 12px;
   border: 2px solid #e5e7eb;
-  background: #ffffff;
-  color: #1f2937;
+  background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
+  color: ${({ theme }) => theme?.colors?.default?.primary};
   font-size: 14px;
 
   &:focus {
-    border-color: #3b82f6;
+    border-color: ${({ theme }) => theme?.colors?.default?.primary};
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
     outline: none;
   }
 
   &::placeholder {
-    color: #9ca3af;
+    color: ${({ theme }) => theme?.colors?.default?.muted};
   }
 
   .dark & {
@@ -1688,7 +1665,7 @@ export const FilterModalSectionSearchInput = styled.input<{
   border-radius: 12px;
   border: 1px solid
     ${({ theme }) => theme?.colors?.default?.border || "hsl(var(--border))"};
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
   font-size: 14px;
   cursor: ${(props) => (props.disabled ? "not-allowed" : "text")};
   opacity: ${(props) => (props.disabled ? "0.6" : "1")};
@@ -1703,7 +1680,7 @@ export const FilterModalSectionSearchInput = styled.input<{
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
 
   &:hover {
-    border-color: hsl(var(--accent));
+    border-color: ${({ theme }) => theme?.colors?.default?.secondary};
   }
 
   &:focus {
@@ -1711,7 +1688,7 @@ export const FilterModalSectionSearchInput = styled.input<{
       disabled
         ? theme?.colors?.default?.border || "hsl(var(--border))"
         : theme?.colors?.default?.primary || "hsl(var(--primary))"};
-    background: #ffffff;
+    background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
     box-shadow:
       0 0 0 3px rgba(59, 130, 246, 0.15),
       0 1px 2px rgba(0, 0, 0, 0.08);
@@ -1738,14 +1715,18 @@ export const FilterModalOptionItem = styled.div<{
   border-radius: 8px;
   transition: all 0.2s ease;
   background: ${(props) =>
-    props.isSelected ? "hsl(var(--primary) / 0.1)" : "transparent"};
+    props.isSelected
+      ? props.theme?.colors?.default?.secondaryBackground
+      : "transparent"};
   border: 1px solid
     ${(props) =>
-      props.isSelected ? "hsl(var(--primary) / 0.3)" : "transparent"};
+      props.isSelected
+        ? props.theme?.colors?.default?.mutedBackground
+        : "transparent"};
   margin-bottom: ${({ theme }) => theme?.spacing?.[1] || "4px"};
 
   &:hover {
-    background: hsl(var(--accent));
+    background: ${({ theme }) => theme?.colors?.default?.secondaryBackground};
     transform: translateX(2px);
   }
 `;
@@ -1770,22 +1751,22 @@ export const FilterModalCloseButton = styled.button<{ theme?: any }>`
   justify-content: center;
   width: 40px;
   height: 40px;
-  border: 1px solid #e5e7eb;
-  background: #f9fafb;
+  border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
+  background: ${({ theme }) => theme?.colors?.default?.secondaryBackground};
   cursor: pointer;
   border-radius: 12px;
   color: #6b7280;
   transition: all 0.2s ease;
 
   &:hover {
-    background: #f3f4f6;
+    background: ${({ theme }) => theme?.colors?.default?.secondaryBackground};
     color: #374151;
     transform: scale(1.05);
   }
 
   &:focus {
     outline: none;
-    box-shadow: 0 0 0 2px #3b82f6;
+    box-shadow: 0 0 0 2px ${({ theme }) => theme?.colors?.default?.primary};
   }
 
   .dark & {
@@ -1831,7 +1812,7 @@ export const FilterModalManualContainer = styled.div`
 export const FilterModalManualLabel = styled.label`
   font-size: 12px;
   font-weight: 500;
-  color: hsl(var(--foreground));
+  color: ${({ theme }) => theme?.colors?.default?.primary};
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1844,7 +1825,7 @@ export const FilterModalManualInput = styled.input<{ theme?: any }>`
   border-radius: 12px;
   border: 1px solid
     ${({ theme }) => theme?.colors?.default?.border || "hsl(var(--border))"};
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
   font-size: 14px;
   color: ${({ theme }) =>
     theme?.colors?.default?.foreground || "hsl(var(--foreground))"};
@@ -1856,13 +1837,13 @@ export const FilterModalManualInput = styled.input<{ theme?: any }>`
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
 
   &:hover {
-    border-color: hsl(var(--accent));
+    border-color: ${({ theme }) => theme?.colors?.default?.secondary};
   }
 
   &:focus {
     border-color: ${({ theme }) =>
       theme?.colors?.default?.primary || "hsl(var(--primary))"};
-    background: #ffffff;
+    background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
     box-shadow:
       0 0 0 3px rgba(59, 130, 246, 0.15),
       0 1px 2px rgba(0, 0, 0, 0.08);
