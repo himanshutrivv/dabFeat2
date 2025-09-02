@@ -52,9 +52,9 @@ export const TableHeader = styled.thead`
   position: sticky;
   top: 0;
   z-index: 1;
-  background: ${theme.colors.default.primary};
-  color: ${theme.colors.default.primaryForeground};
-  font-weight: ${theme.fontWeights.semibold};
+  background: ${({ theme }) => theme.colors.default.primary};
+  color: ${({ theme }) => theme.colors.default.primaryForeground};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
   font-size: ${({ theme }) => theme.fontSizes.sm};
   border-bottom: 1px solid ${({ theme }) => theme.colors.default.border};
 `;
@@ -107,9 +107,9 @@ export const CopyToast = styled.div<{ show: boolean }>`
   position: fixed;
   top: 20px;
   right: 20px;
-  background: ${theme.colors.default.primary};
-  color: ${theme.colors.default.primaryForeground};
-  padding: ${theme.spacing[2]} ${theme.spacing[4]};
+  background: ${({ theme }) => theme.colors.default.primary};
+  color: ${({ theme }) => theme.colors.default.primaryForeground};
+  padding: ${({ theme }) => theme.spacing[2]} ${({ theme }) => theme.spacing[4]};
   border-radius: ${({ theme }) => theme.borderRadius.md};
   box-shadow: ${theme.shadows.lg};
   font-size: ${({ theme }) => theme.fontSizes.sm};
@@ -157,9 +157,9 @@ export const PaginationButton = styled.button<{ isActive?: boolean }>`
   transition: ${({ theme }) => theme.transitions.colors};
 
   &:hover:not(:disabled) {
-    background: ${theme.colors.default.primary};
-    color: ${theme.colors.default.primaryForeground};
-    border-color: ${theme.colors.default.primary};
+    background: ${({ theme }) => theme.colors.default.primary};
+    color: ${({ theme }) => theme.colors.default.primaryForeground};
+    border-color: ${({ theme }) => theme.colors.default.primary};
   }
 
   &:disabled {
