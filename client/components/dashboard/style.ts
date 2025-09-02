@@ -304,9 +304,9 @@ export const Button = styled.button<{
         `;
       case "outline":
         return css`
-          border: 1px solid hsl(var(--border));
+          border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
           background-color: hsl(var(--background));
-          color: hsl(var(--foreground));
+          color: ${({ theme }) => theme?.colors?.default?.primary};
           &:hover {
             background-color: hsl(var(--accent));
             color: hsl(var(--accent-foreground));
@@ -323,7 +323,7 @@ export const Button = styled.button<{
       case "ghost":
         return css`
           background-color: transparent;
-          color: hsl(var(--foreground));
+          color: ${({ theme }) => theme?.colors?.default?.primary};
           &:hover {
             background-color: hsl(var(--accent));
             color: hsl(var(--accent-foreground));
@@ -850,9 +850,9 @@ export const TimeLineSelectContent = styled.div<{ theme?: any }>`
   min-width: 200px;
   overflow-y: auto;
   border-radius: 8px;
-  border: 1px solid hsl(var(--border));
-  background-color: white;
-  color: hsl(var(--foreground));
+  border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
+  background-color: ${({ theme }) => theme?.colors?.default?.primaryBackground};
+  color: ${({ theme }) => theme?.colors?.default?.primary};
   box-shadow:
     0 10px 80px rgba(0, 0, 0, 0.12),
     0 4px 16px rgba(0, 0, 0, 0.08);
@@ -876,10 +876,10 @@ export const TimeLineInput = styled.input<{ theme?: any }>`
   width: 100%;
   height: 44px;
   padding: 10px 12px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border: 1px solid hsl(var(--border));
+  background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
+  border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
   border-radius: 12px;
-  color: hsl(var(--foreground));
+  color: ${({ theme }) => theme?.colors?.default?.primary};
   font-size: 14px;
   font-family:
     ui-sans-serif,
@@ -902,12 +902,12 @@ export const TimeLineInput = styled.input<{ theme?: any }>`
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
 
   &:hover {
-    border-color: hsl(var(--accent));
+    border-color: ${({ theme }) => theme?.colors?.default?.secondary};
   }
 
   &:focus {
-    border-color: hsl(var(--primary));
-    background: #ffffff;
+    border-color: ${({ theme }) => theme?.colors?.default?.primary};
+    background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
     box-shadow:
       0 0 0 3px rgba(59, 130, 246, 0.15),
       0 1px 2px rgba(0, 0, 0, 0.08);
@@ -915,7 +915,7 @@ export const TimeLineInput = styled.input<{ theme?: any }>`
   }
 
   &::placeholder {
-    color: hsl(var(--muted-foreground));
+    color: ${({ theme }) => theme?.colors?.default?.muted};
   }
 `;
 
@@ -1019,8 +1019,8 @@ export const TimeLineFilterContent = styled(TimeLineSelectContent)`
   box-shadow:
     0 24px 80px rgba(0, 0, 0, 0.18),
     0 8px 20px rgba(0, 0, 0, 0.08);
-  background-color: white;
-  border: 1px solid hsl(var(--border));
+  background-color: ${({ theme }) => theme?.colors?.default?.primaryBackground};
+  border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
   border-radius: 16px;
   margin-top: 4px;
 
@@ -1041,12 +1041,12 @@ export const TimeLineFilterLabel = styled.label<{ theme?: any }>`
   font-weight: 600;
   margin-bottom: 8px;
   display: block;
-  color: hsl(var(--foreground));
+  color: ${({ theme }) => theme?.colors?.default?.primary};
 `;
 
 export const TimeLineFilterInlineNote = styled.span<{ theme?: any }>`
   font-size: 12px;
-  color: hsl(var(--muted-foreground));
+  color: ${({ theme }) => theme?.colors?.default?.muted};
   font-weight: 500;
   margin-left: 6px;
 `;
@@ -1108,11 +1108,11 @@ export const TimeLineAmPmOption = styled.button<{
 
 export const TimeLineFilterNote = styled.div<{ theme?: any }>`
   font-size: 12px;
-  color: hsl(var(--muted-foreground));
+  color: ${({ theme }) => theme?.colors?.default?.muted};
   text-align: center;
   margin: 8px 0 4px 0;
   padding: 8px;
-  background: hsl(var(--muted) / 0.4);
+  background: ${({ theme }) => theme?.colors?.default?.mutedBackground};
   border-radius: 10px;
 `;
 
@@ -1134,9 +1134,9 @@ export const TimeLineQuickChip = styled.button`
   height: 28px;
   padding: 0 10px;
   border-radius: 9999px;
-  border: 1px solid hsl(var(--border));
+  border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
   background: hsl(var(--muted));
-  color: hsl(var(--foreground));
+  color: ${({ theme }) => theme?.colors?.default?.primary};
   font-size: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -1226,7 +1226,7 @@ export const FilterModalContent = styled.div<{ theme?: any }>`
   display: flex;
   flex-direction: column;
   gap: 16px;
-  background: white;
+  background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
 
   &::-webkit-scrollbar {
     width: 6px;
@@ -1257,9 +1257,9 @@ export const FilterModalSearch = styled.div<{ theme?: any }>`
 `;
 
 export const FilterModalListItem = styled.div<{ theme?: any }>`
-  border: 1px solid #e5e7eb;
+  border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
   border-radius: 8px;
-  background: #f9fafb;
+  background: ${({ theme }) => theme?.colors?.default?.secondaryBackground};
   transition: all 0.2s ease;
   margin-bottom: 12px;
   overflow: hidden;
@@ -1329,8 +1329,8 @@ export const FilterModalItemHeader = styled.div<{
   }
 
   &[data-state="open"] {
-    background: #f3f4f6;
-    border-bottom: 1px solid #e5e7eb;
+    background: ${({ theme }) => theme?.colors?.default?.secondaryBackground};
+    border-bottom: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
   }
 
   /* Parent styling for clicked/expanded state */
@@ -1461,7 +1461,7 @@ export const FilterModalFooter = styled.div<{ theme?: any }>`
   padding: 20px 32px;
   border-top: 1px solid #e5e7eb;
   flex-shrink: 0;
-  background: white;
+  background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
 
   .dark & {
     background: #1f2937;
@@ -1518,9 +1518,9 @@ export const FilterModalButton = styled.button<{
     switch (props.variant) {
       case "outline":
         return css`
-          border: 1px solid hsl(var(--border));
+          border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
           background-color: hsl(var(--background));
-          color: hsl(var(--foreground));
+          color: ${({ theme }) => theme?.colors?.default?.primary};
 
           &:hover {
             background-color: hsl(var(--accent));
@@ -1594,7 +1594,7 @@ export const FilterModalHeaderTitle = styled.h2<{ theme?: any }>`
   font-size: 20px;
   font-weight: 600;
   margin: 0;
-  color: #1f2937;
+  color: ${({ theme }) => theme?.colors?.default?.primary};
 
   .dark & {
     color: #f9fafb;
@@ -1618,8 +1618,8 @@ export const FilterModalSearchInput = styled.input<{ theme?: any }>`
   height: 44px;
   border-radius: 12px;
   border: 2px solid #e5e7eb;
-  background: #ffffff;
-  color: #1f2937;
+  background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
+  color: ${({ theme }) => theme?.colors?.default?.primary};
   font-size: 14px;
 
   &:focus {
@@ -1688,7 +1688,7 @@ export const FilterModalSectionSearchInput = styled.input<{
   border-radius: 12px;
   border: 1px solid
     ${({ theme }) => theme?.colors?.default?.border || "hsl(var(--border))"};
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
   font-size: 14px;
   cursor: ${(props) => (props.disabled ? "not-allowed" : "text")};
   opacity: ${(props) => (props.disabled ? "0.6" : "1")};
@@ -1703,7 +1703,7 @@ export const FilterModalSectionSearchInput = styled.input<{
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
 
   &:hover {
-    border-color: hsl(var(--accent));
+    border-color: ${({ theme }) => theme?.colors?.default?.secondary};
   }
 
   &:focus {
@@ -1711,7 +1711,7 @@ export const FilterModalSectionSearchInput = styled.input<{
       disabled
         ? theme?.colors?.default?.border || "hsl(var(--border))"
         : theme?.colors?.default?.primary || "hsl(var(--primary))"};
-    background: #ffffff;
+    background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
     box-shadow:
       0 0 0 3px rgba(59, 130, 246, 0.15),
       0 1px 2px rgba(0, 0, 0, 0.08);
@@ -1770,15 +1770,15 @@ export const FilterModalCloseButton = styled.button<{ theme?: any }>`
   justify-content: center;
   width: 40px;
   height: 40px;
-  border: 1px solid #e5e7eb;
-  background: #f9fafb;
+  border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
+  background: ${({ theme }) => theme?.colors?.default?.secondaryBackground};
   cursor: pointer;
   border-radius: 12px;
   color: #6b7280;
   transition: all 0.2s ease;
 
   &:hover {
-    background: #f3f4f6;
+    background: ${({ theme }) => theme?.colors?.default?.secondaryBackground};
     color: #374151;
     transform: scale(1.05);
   }
@@ -1831,7 +1831,7 @@ export const FilterModalManualContainer = styled.div`
 export const FilterModalManualLabel = styled.label`
   font-size: 12px;
   font-weight: 500;
-  color: hsl(var(--foreground));
+  color: ${({ theme }) => theme?.colors?.default?.primary};
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1844,7 +1844,7 @@ export const FilterModalManualInput = styled.input<{ theme?: any }>`
   border-radius: 12px;
   border: 1px solid
     ${({ theme }) => theme?.colors?.default?.border || "hsl(var(--border))"};
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
   font-size: 14px;
   color: ${({ theme }) =>
     theme?.colors?.default?.foreground || "hsl(var(--foreground))"};
@@ -1856,13 +1856,13 @@ export const FilterModalManualInput = styled.input<{ theme?: any }>`
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
 
   &:hover {
-    border-color: hsl(var(--accent));
+    border-color: ${({ theme }) => theme?.colors?.default?.secondary};
   }
 
   &:focus {
     border-color: ${({ theme }) =>
       theme?.colors?.default?.primary || "hsl(var(--primary))"};
-    background: #ffffff;
+    background: ${({ theme }) => theme?.colors?.default?.primaryBackground};
     box-shadow:
       0 0 0 3px rgba(59, 130, 246, 0.15),
       0 1px 2px rgba(0, 0, 0, 0.08);
