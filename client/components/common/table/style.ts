@@ -45,7 +45,7 @@ export const StyledTable = styled.table`
   width: 100%;
   min-width: max-content;
   border-collapse: collapse;
-  font-family: ${theme.fonts};
+  font-family: ${({ theme }) => theme.fonts};
 `;
 
 export const TableHeader = styled.thead`
@@ -55,18 +55,18 @@ export const TableHeader = styled.thead`
   background: ${theme.colors.default.primary};
   color: ${theme.colors.default.primaryForeground};
   font-weight: ${theme.fontWeights.semibold};
-  font-size: ${theme.fontSizes.sm};
-  border-bottom: 1px solid ${theme.colors.default.border};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  border-bottom: 1px solid ${({ theme }) => theme.colors.default.border};
 `;
 
 export const TableBody = styled.tbody`
-  font-size: ${theme.fontSizes.sm};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
 `;
 
 export const TableHeaderCell = styled.th<{ width?: string; minWidth?: string }>`
   padding: ${theme.spacing[4]} ${theme.spacing[6]};
   font-weight: ${theme.fontWeights.semibold};
-  font-size: ${theme.fontSizes.sm};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
   text-align: left;
   color: ${theme.colors.default.primaryForeground};
   white-space: nowrap;
@@ -93,10 +93,10 @@ export const TableRow = styled.tr<{ isEven: boolean }>`
 `;
 
 export const TableCell = styled.td<{ isClickable?: boolean }>`
-  padding: ${theme.spacing[4]} ${theme.spacing[5]};
-  border-bottom: 1px solid ${theme.colors.default.border};
-  font-size: ${theme.fontSizes.sm};
-  line-height: ${theme.lineHeights.normal};
+  padding: ${({ theme }) => theme.spacing[4]} ${({ theme }) => theme.spacing[5]};
+  border-bottom: 1px solid ${({ theme }) => theme.colors.default.border};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  line-height: ${({ theme }) => theme.lineHeights.normal};
   white-space: nowrap;
   color: #374151;
   cursor: ${(props) => (props.isClickable ? "pointer" : "default")};
@@ -110,10 +110,10 @@ export const CopyToast = styled.div<{ show: boolean }>`
   background: ${theme.colors.default.primary};
   color: ${theme.colors.default.primaryForeground};
   padding: ${theme.spacing[2]} ${theme.spacing[4]};
-  border-radius: ${theme.borderRadius.md};
+  border-radius: ${({ theme }) => theme.borderRadius.md};
   box-shadow: ${theme.shadows.lg};
-  font-size: ${theme.fontSizes.sm};
-  font-weight: ${theme.fontWeights.medium};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  font-weight: ${({ theme }) => theme.fontWeights.medium};
   z-index: 100;
   transform: translateY(${(props) => (props.show ? "0" : "-100px")});
   opacity: ${(props) => (props.show ? "1" : "0")};
@@ -124,8 +124,8 @@ export const PaginationContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: ${theme.spacing[2]};
-  padding: ${theme.spacing[4]};
+  gap: ${({ theme }) => theme.spacing[2]};
+  padding: ${({ theme }) => theme.spacing[4]};
   background: ${theme.colors.default.background};
   border-top: 1px solid ${theme.colors.default.border};
 `;
@@ -150,11 +150,11 @@ export const PaginationButton = styled.button<{ isActive?: boolean }>`
       props.isActive
         ? theme.colors.default.primary
         : theme.colors.default.border};
-  border-radius: ${theme.borderRadius.md};
-  font-size: ${theme.fontSizes.sm};
-  font-weight: ${theme.fontWeights.medium};
+  border-radius: ${({ theme }) => theme.borderRadius.md};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  font-weight: ${({ theme }) => theme.fontWeights.medium};
   cursor: pointer;
-  transition: ${theme.transitions.colors};
+  transition: ${({ theme }) => theme.transitions.colors};
 
   &:hover:not(:disabled) {
     background: ${theme.colors.default.primary};
@@ -169,13 +169,13 @@ export const PaginationButton = styled.button<{ isActive?: boolean }>`
 `;
 
 export const PageInfo = styled.span`
-  padding: 0 ${theme.spacing[4]};
-  font-size: ${theme.fontSizes.sm};
+  padding: 0 ${({ theme }) => theme.spacing[4]};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
   color: ${theme.colors.default.mutedForeground};
-  font-weight: ${theme.fontWeights.medium};
+  font-weight: ${({ theme }) => theme.fontWeights.medium};
 `;
 
 export const EllipsisSpan = styled.span`
-  padding: 0 ${theme.spacing[2]};
+  padding: 0 ${({ theme }) => theme.spacing[2]};
   color: ${theme.colors.default.mutedForeground};
 `;
