@@ -143,8 +143,8 @@ export const PaginationButton = styled.button<{ isActive?: boolean }>`
       : props.theme.colors.default.background};
   color: ${(props) =>
     props.isActive
-      ? theme.colors.default.primaryForeground
-      : theme.colors.default.foreground};
+      ? props.theme.colors.default.primaryForeground
+      : props.theme.colors.default.foreground};
   border: 1px solid
     ${(props) =>
       props.isActive
