@@ -197,7 +197,7 @@ export const Table: React.FC<TableProps> = ({
   }, [currentPage, totalPages, shouldPaginate]);
 
   return (
-    <ThemeProvider theme={theme}>
+    <>
       <TableContainer>
         <ScrollableContainer minHeight={minHeight}>
           <StyledTable>
@@ -295,7 +295,7 @@ export const Table: React.FC<TableProps> = ({
           ? "✓ Copied to clipboard!"
           : "⚠ Copy failed - try selecting text manually"}
       </CopyToast>
-    </ThemeProvider>
+    </>
   );
 };
 
