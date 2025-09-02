@@ -1,15 +1,12 @@
 import styled from "@emotion/styled";
-import { appTheme } from "@/styles/themes/appTheme";
-
-const theme = appTheme; // Keep compatibility while using the new structure
 
 // Styled Components
 export const TableContainer = styled.div`
-  background: ${theme.colors.default.card};
-  border-radius: ${theme.borderRadius.lg};
-  box-shadow: ${theme.shadows.md};
+  background: ${({ theme }) => theme.colors.default.card};
+  border-radius: ${({ theme }) => theme.borderRadius.lg};
+  box-shadow: ${({ theme }) => theme.shadows.md};
   overflow: hidden;
-  border: 1px solid ${theme.colors.default.border};
+  border: 1px solid ${({ theme }) => theme.colors.default.border};
 `;
 
 export const ScrollableContainer = styled.div<{ minHeight: string }>`
@@ -24,20 +21,20 @@ export const ScrollableContainer = styled.div<{ minHeight: string }>`
   }
 
   &::-webkit-scrollbar-track {
-    background: ${theme.colors.default.muted};
+    background: ${({ theme }) => theme.colors.default.muted};
   }
 
   &::-webkit-scrollbar-thumb {
-    background: ${theme.colors.default.mutedForeground};
-    border-radius: ${theme.borderRadius.full};
+    background: ${({ theme }) => theme.colors.default.mutedForeground};
+    border-radius: ${({ theme }) => theme.borderRadius.full};
   }
 
   &::-webkit-scrollbar-thumb:hover {
-    background: ${theme.colors.default.foreground};
+    background: ${({ theme }) => theme.colors.default.foreground};
   }
 
   &::-webkit-scrollbar-corner {
-    background: ${theme.colors.default.muted};
+    background: ${({ theme }) => theme.colors.default.muted};
   }
 `;
 
@@ -64,11 +61,11 @@ export const TableBody = styled.tbody`
 `;
 
 export const TableHeaderCell = styled.th<{ width?: string; minWidth?: string }>`
-  padding: ${theme.spacing[4]} ${theme.spacing[6]};
-  font-weight: ${theme.fontWeights.semibold};
+  padding: ${({ theme }) => theme.spacing[4]} ${({ theme }) => theme.spacing[6]};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
   font-size: ${({ theme }) => theme.fontSizes.sm};
   text-align: left;
-  color: ${theme.colors.default.primaryForeground};
+  color: ${({ theme }) => theme.colors.default.primaryForeground};
   white-space: nowrap;
   ${(props) => props.width && `width: ${props.width};`}
   ${(props) => props.minWidth && `min-width: ${props.minWidth};`}
@@ -76,19 +73,19 @@ export const TableHeaderCell = styled.th<{ width?: string; minWidth?: string }>`
 
 export const TableRow = styled.tr<{ isEven: boolean }>`
   background-color: ${(props) =>
-    props.isEven ? theme.colors.default.card : theme.colors.default.secondary};
+    props.isEven ? props.theme.colors.default.card : props.theme.colors.default.secondary};
   color: ${(props) =>
     props.isEven
-      ? theme.colors.default.cardForeground
-      : theme.colors.default.secondaryForeground};
-  transition: ${theme.transitions.all};
+      ? props.theme.colors.default.cardForeground
+      : props.theme.colors.default.secondaryForeground};
+  transition: ${({ theme }) => theme.transitions.all};
   transform: translateY(0px);
 
   &:hover {
     background-color: ${(props) =>
       props.isEven
-        ? theme.colors.default.card
-        : theme.colors.default.secondary};
+        ? props.theme.colors.default.card
+        : props.theme.colors.default.secondary};
   }
 `;
 
@@ -98,7 +95,7 @@ export const TableCell = styled.td<{ isClickable?: boolean }>`
   font-size: ${({ theme }) => theme.fontSizes.sm};
   line-height: ${({ theme }) => theme.lineHeights.normal};
   white-space: nowrap;
-  color: #374151;
+  color: ${({ theme }) => theme.colors.default.primary};
   cursor: ${(props) => (props.isClickable ? "pointer" : "default")};
   user-select: ${(props) => (props.isClickable ? "none" : "text")};
 `;
@@ -111,7 +108,7 @@ export const CopyToast = styled.div<{ show: boolean }>`
   color: ${({ theme }) => theme.colors.default.primaryForeground};
   padding: ${({ theme }) => theme.spacing[2]} ${({ theme }) => theme.spacing[4]};
   border-radius: ${({ theme }) => theme.borderRadius.md};
-  box-shadow: ${theme.shadows.lg};
+  box-shadow: ${({ theme }) => theme.shadows.lg};
   font-size: ${({ theme }) => theme.fontSizes.sm};
   font-weight: ${({ theme }) => theme.fontWeights.medium};
   z-index: 100;
@@ -126,8 +123,8 @@ export const PaginationContainer = styled.div`
   justify-content: center;
   gap: ${({ theme }) => theme.spacing[2]};
   padding: ${({ theme }) => theme.spacing[4]};
-  background: ${theme.colors.default.background};
-  border-top: 1px solid ${theme.colors.default.border};
+  background: ${({ theme }) => theme.colors.default.background};
+  border-top: 1px solid ${({ theme }) => theme.colors.default.border};
 `;
 
 export const PaginationButton = styled.button<{ isActive?: boolean }>`
@@ -136,7 +133,7 @@ export const PaginationButton = styled.button<{ isActive?: boolean }>`
   justify-content: center;
   min-width: 40px;
   height: 40px;
-  padding: ${theme.spacing[2]} ${theme.spacing[3]};
+  padding: ${({ theme }) => theme.spacing[2]} ${({ theme }) => theme.spacing[3]};
   background: ${(props) =>
     props.isActive
       ? props.theme.colors.default.primary
