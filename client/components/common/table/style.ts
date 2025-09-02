@@ -171,11 +171,11 @@ export const PaginationButton = styled.button<{ isActive?: boolean }>`
 export const PageInfo = styled.span`
   padding: 0 ${({ theme }) => theme.spacing[4]};
   font-size: ${({ theme }) => theme.fontSizes.sm};
-  color: ${theme.colors.default.mutedForeground};
+  color: ${({ theme }) => theme.colors.default.mutedForeground};
   font-weight: ${({ theme }) => theme.fontWeights.medium};
 `;
 
 export const EllipsisSpan = styled.span`
   padding: 0 ${({ theme }) => theme.spacing[2]};
-  color: ${theme.colors.default.mutedForeground};
+  color: ${({ theme }) => theme.colors.default.mutedForeground};
 `;
