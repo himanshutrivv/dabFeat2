@@ -1135,15 +1135,15 @@ export const TimeLineQuickChip = styled.button`
   padding: 0 10px;
   border-radius: 9999px;
   border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
-  background: hsl(var(--muted));
+  background: ${({ theme }) => theme?.colors?.default?.mutedBackground};
   color: ${({ theme }) => theme?.colors?.default?.primary};
   font-size: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
 
   &:hover {
-    background: hsl(var(--accent));
-    color: hsl(var(--accent-foreground));
+    background: ${({ theme }) => theme?.colors?.default?.secondaryBackground};
+    color: ${({ theme }) => theme?.colors?.default?.primary};
     transform: translateY(-1px);
   }
 `;
@@ -1711,14 +1711,18 @@ export const FilterModalOptionItem = styled.div<{
   border-radius: 8px;
   transition: all 0.2s ease;
   background: ${(props) =>
-    props.isSelected ? "hsl(var(--primary) / 0.1)" : "transparent"};
+    props.isSelected
+      ? props.theme?.colors?.default?.secondaryBackground
+      : "transparent"};
   border: 1px solid
     ${(props) =>
-      props.isSelected ? "hsl(var(--primary) / 0.3)" : "transparent"};
+      props.isSelected
+        ? props.theme?.colors?.default?.mutedBackground
+        : "transparent"};
   margin-bottom: ${({ theme }) => theme?.spacing?.[1] || "4px"};
 
   &:hover {
-    background: hsl(var(--accent));
+    background: ${({ theme }) => theme?.colors?.default?.secondaryBackground};
     transform: translateX(2px);
   }
 `;
