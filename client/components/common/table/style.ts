@@ -73,7 +73,9 @@ export const TableHeaderCell = styled.th<{ width?: string; minWidth?: string }>`
 
 export const TableRow = styled.tr<{ isEven: boolean }>`
   background-color: ${(props) =>
-    props.isEven ? props.theme.colors.default.card : props.theme.colors.default.secondary};
+    props.isEven
+      ? props.theme.colors.default.card
+      : props.theme.colors.default.secondary};
   color: ${(props) =>
     props.isEven
       ? props.theme.colors.default.cardForeground

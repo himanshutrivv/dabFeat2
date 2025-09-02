@@ -308,7 +308,8 @@ export const Button = styled.button<{
           background-color: ${props.theme?.colors?.default?.primaryBackground};
           color: ${props.theme?.colors?.default?.primary};
           &:hover {
-            background-color: ${props.theme?.colors?.default?.secondaryBackground};
+            background-color: ${props.theme?.colors?.default
+              ?.secondaryBackground};
             color: ${props.theme?.colors?.default?.primary};
           }
         `;
@@ -325,7 +326,8 @@ export const Button = styled.button<{
           background-color: transparent;
           color: ${props.theme?.colors?.default?.primary};
           &:hover {
-            background-color: ${props.theme?.colors?.default?.secondaryBackground};
+            background-color: ${props.theme?.colors?.default
+              ?.secondaryBackground};
             color: ${props.theme?.colors?.default?.primary};
           }
         `;
@@ -1330,7 +1332,8 @@ export const FilterModalItemHeader = styled.div<{
 
   &[data-state="open"] {
     background: ${({ theme }) => theme?.colors?.default?.secondaryBackground};
-    border-bottom: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
+    border-bottom: 1px solid
+      ${({ theme }) => theme?.colors?.default?.mutedBackground};
   }
 
   /* Parent styling for clicked/expanded state */
@@ -1523,7 +1526,8 @@ export const FilterModalButton = styled.button<{
           color: ${props.theme?.colors?.default?.primary};
 
           &:hover {
-            background-color: ${props.theme?.colors?.default?.secondaryBackground};
+            background-color: ${props.theme?.colors?.default
+              ?.secondaryBackground};
             color: ${props.theme?.colors?.default?.primary};
           }
         `;
