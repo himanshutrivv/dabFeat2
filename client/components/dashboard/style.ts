@@ -304,9 +304,9 @@ export const Button = styled.button<{
         `;
       case "outline":
         return css`
-          border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
+          border: 1px solid ${props.theme?.colors?.default?.mutedBackground};
           background-color: ${props.theme?.colors?.default?.primaryBackground};
-          color: ${({ theme }) => theme?.colors?.default?.primary};
+          color: ${props.theme?.colors?.default?.primary};
           &:hover {
             background-color: ${props.theme?.colors?.default?.secondaryBackground};
             color: ${props.theme?.colors?.default?.primary};
@@ -323,7 +323,7 @@ export const Button = styled.button<{
       case "ghost":
         return css`
           background-color: transparent;
-          color: ${({ theme }) => theme?.colors?.default?.primary};
+          color: ${props.theme?.colors?.default?.primary};
           &:hover {
             background-color: ${props.theme?.colors?.default?.secondaryBackground};
             color: ${props.theme?.colors?.default?.primary};
@@ -1518,9 +1518,9 @@ export const FilterModalButton = styled.button<{
     switch (props.variant) {
       case "outline":
         return css`
-          border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
+          border: 1px solid ${props.theme?.colors?.default?.mutedBackground};
           background-color: ${props.theme?.colors?.default?.primaryBackground};
-          color: ${({ theme }) => theme?.colors?.default?.primary};
+          color: ${props.theme?.colors?.default?.primary};
 
           &:hover {
             background-color: ${props.theme?.colors?.default?.secondaryBackground};
