@@ -1322,7 +1322,7 @@ export const FilterModalItemHeader = styled.div<{
   background: none;
   border: none;
   text-align: left;
-  color: ${(props) => (props.isActive ? "#3b82f6" : "#1f2937")};
+  color: ${(props) => props.theme?.colors?.default?.primary};
 
   &:hover {
     background: rgba(243, 244, 246, 0.5);
@@ -1369,7 +1369,7 @@ export const FilterModalHeaderContent = styled.div`
 export const FilterModalTitle = styled.h3<{ hasActive: boolean }>`
   font-size: 16px;
   font-weight: ${(props) => (props.hasActive ? "600" : "500")};
-  color: ${(props) => (props.hasActive ? "#3b82f6" : "#1f2937")};
+  color: ${(props) => props.theme?.colors?.default?.primary};
   margin: 0;
 
   .dark & {
@@ -1762,7 +1762,7 @@ export const FilterModalCloseButton = styled.button<{ theme?: any }>`
 
   &:focus {
     outline: none;
-    box-shadow: 0 0 0 2px #3b82f6;
+    box-shadow: 0 0 0 2px ${({ theme }) => theme?.colors?.default?.primary};
   }
 
   .dark & {
