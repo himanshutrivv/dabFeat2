@@ -1596,13 +1596,13 @@ export const FilterModalSearchInput = styled.input<{ theme?: any }>`
   font-size: 14px;
 
   &:focus {
-    border-color: #3b82f6;
+    border-color: ${({ theme }) => theme?.colors?.default?.primary};
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
     outline: none;
   }
 
   &::placeholder {
-    color: #9ca3af;
+    color: ${({ theme }) => theme?.colors?.default?.muted};
   }
 
   .dark & {
