@@ -305,11 +305,11 @@ export const Button = styled.button<{
       case "outline":
         return css`
           border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
-          background-color: hsl(var(--background));
+          background-color: ${props.theme?.colors?.default?.primaryBackground};
           color: ${({ theme }) => theme?.colors?.default?.primary};
           &:hover {
-            background-color: hsl(var(--accent));
-            color: hsl(var(--accent-foreground));
+            background-color: ${props.theme?.colors?.default?.secondaryBackground};
+            color: ${props.theme?.colors?.default?.primary};
           }
         `;
       case "secondary":
@@ -325,8 +325,8 @@ export const Button = styled.button<{
           background-color: transparent;
           color: ${({ theme }) => theme?.colors?.default?.primary};
           &:hover {
-            background-color: hsl(var(--accent));
-            color: hsl(var(--accent-foreground));
+            background-color: ${props.theme?.colors?.default?.secondaryBackground};
+            color: ${props.theme?.colors?.default?.primary};
           }
         `;
       case "link":
@@ -1519,68 +1519,41 @@ export const FilterModalButton = styled.button<{
       case "outline":
         return css`
           border: 1px solid ${({ theme }) => theme?.colors?.default?.mutedBackground};
-          background-color: hsl(var(--background));
+          background-color: ${props.theme?.colors?.default?.primaryBackground};
           color: ${({ theme }) => theme?.colors?.default?.primary};
 
           &:hover {
-            background-color: hsl(var(--accent));
-            color: hsl(var(--accent-foreground));
+            background-color: ${props.theme?.colors?.default?.secondaryBackground};
+            color: ${props.theme?.colors?.default?.primary};
           }
         `;
       default:
         return css`
-          background: linear-gradient(
-            135deg,
-            hsl(215, 25%, 27%) 0%,
-            hsl(215, 25%, 20%) 100%
-          );
-          color: #ffffff;
-          border: 1px solid hsl(215, 25%, 35%);
+          background-color: ${props.theme?.colors?.default?.primary};
+          color: ${props.theme?.colors?.default?.primaryBackground};
+          border: 1px solid ${props.theme?.colors?.default?.primary};
 
           &:hover {
             opacity: 1;
-            background: linear-gradient(
-              135deg,
-              hsl(215, 25%, 35%) 0%,
-              hsl(215, 25%, 27%) 100%
-            );
             transform: translateY(-1px);
-            box-shadow:
-              0 8px 20px rgba(71, 85, 105, 0.3),
-              0 4px 8px rgba(71, 85, 105, 0.15);
-            border-color: hsl(215, 25%, 40%);
+            box-shadow: ${props.theme?.shadows?.md};
           }
 
           &:focus-visible {
             outline: none;
-            box-shadow:
-              0 0 0 3px rgba(71, 85, 105, 0.3),
-              0 8px 20px rgba(71, 85, 105, 0.25);
+            box-shadow: 0 0 0 2px ${props.theme?.colors?.default?.primary};
             outline-offset: 2px;
           }
 
           &:active {
-            background: linear-gradient(
-              135deg,
-              hsl(215, 25%, 20%) 0%,
-              hsl(215, 25%, 15%) 100%
-            );
             transform: translateY(0);
-            box-shadow: 0 2px 8px rgba(71, 85, 105, 0.2);
+            box-shadow: none;
           }
 
           &:disabled {
-            background: linear-gradient(
-              135deg,
-              hsl(215, 25%, 15%) 0%,
-              hsl(215, 25%, 10%) 100%
-            );
-            color: rgba(255, 255, 255, 0.4);
+            opacity: 0.6;
             cursor: not-allowed;
-            opacity: 0.8;
             box-shadow: none;
-            transform: none;
-            border-color: hsl(215, 25%, 20%);
           }
         `;
     }
